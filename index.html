@@ -1,6 +1,34 @@
-<iframe
-    src="https://player.twitch.tv/?channel=tot_of_sot&parent=itdude207.github.io&muted=true"
-    height="720"
-    width="1280"
-    allowfullscreen>
-</iframe>
+<!doctype html>
+<html>
+<head>
+    <title>Dynamic Twitch Stream</title>
+</head>   
+<body>
+    <iframe id="iframe"
+        src="https://twitch.tv"
+        height="720"
+        width="1280"
+        allowfullscreen>
+    </iframe>
+
+    <script>
+        // 1. Prompt the user for the channel name
+        let channel = prompt("Please type in the name of the channel you want to watch: ");
+
+        // 2. Only proceed if the user typed a name and didn't hit cancel
+        if (channel && channel.trim() !== "") {
+            
+            // 3. Find your iframe by its ID
+            const twitchIframe = document.getElementById('iframe');
+            
+            // 4. Construct the new URL string with the updated channel name
+            // Keep your specific parent domain parameter intact so Twitch allows playback!
+            const newSrc = `https://twitch.tv{channel.trim()}&parent=itdude207.github.io&muted=true`;
+            
+            // 5. Update the source attribute to refresh the frame with the new stream
+            twitchIframe.src = newSrc;
+        }
+    </script>
+</body>
+</html>
+
