@@ -5,7 +5,7 @@
 </head>   
 <body>
     <iframe id="iframe"
-        src="https://twitch.tv{channel.trim()}&parent=itdude207.github.io&muted=true"
+        src=""
         height="720"
         width="1280"
         allowfullscreen>
@@ -23,7 +23,7 @@
             
             // 4. Construct the new URL string with the updated channel name
             // Keep your specific parent domain parameter intact so Twitch allows playback!
-            const newSrc = `https://twitch.tv{channel.trim()}&parent=itdude207.github.io&muted=true`;
+            const newSrc = `https://twitch.tv/?channel={channel.trim()}&parent=itdude207.github.io&muted=true`;
             
             // 5. Update the source attribute to refresh the frame with the new stream
             twitchIframe.src = newSrc;
